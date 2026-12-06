@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Converter (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Converter (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
