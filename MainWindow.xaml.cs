@@ -1,7 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Storage.Pickers;
-using Windows.ApplicationModel.VoiceCommands;
 namespace Converter
 {
     public sealed partial class MainWindow : Window
@@ -32,16 +31,17 @@ namespace Converter
             PickedSingleFileTextBlock.Text = file != null
                 ? "Picked: " + file.Path
                 : "No file selected.";
-            if(file != null)
-            {
-                ConvertFile(file);
-            }
             button.IsEnabled = true;
 
         }
-        private void ConvertFile(object file)
+        private void ConvertFile(object sender, RoutedEventArgs e)
         {
-            
+            Button button = (Button)sender;
+            button.IsEnabled = false;
+            ConversionProgressBar.IsIndeterminate = false;
+            ConversionProgressBar.Value = 0;
+
+            button.IsEnabled = true;
         }
     }
 }

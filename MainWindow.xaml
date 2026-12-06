@@ -26,7 +26,7 @@
                 <Button x:Name="PickSingleFileButton" Content="Pick up a file" Click="SelectFile"/>
                 <TextBlock x:Name="PickedSingleFileTextBlock" Text="No file picked" HorizontalAlignment="Center"/>
             </StackPanel>
-            <ProgressBar Width="130" HorizontalAlignment="Center"/>
+            <ProgressBar x:Name="ConversionProgressBar" Width="130" HorizontalAlignment="Center"/>
             <Button x:Name="PickPathFileSave" Content="Save"/>
         </StackPanel>
     </Grid>
