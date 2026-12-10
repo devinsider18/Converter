@@ -9,25 +9,11 @@
     Title="Converter"
     mc:Ignorable="d">
     <Window.SystemBackdrop>
-        <MicaBackdrop />
+        <MicaBackdrop/>
     </Window.SystemBackdrop>
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <TitleBar x:Name="AppTitleBar" Title="Converter">
-            <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
-            </TitleBar.IconSource>
-        </TitleBar>
-        <StackPanel Orientation="Horizontal" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12">
-            <StackPanel Orientation="Vertical" Spacing="4">
-                <Button x:Name="PickSingleFileButton" Content="Pick up a file" Click="SelectFile"/>
-                <TextBlock x:Name="PickedSingleFileTextBlock" Text="No file picked" HorizontalAlignment="Center"/>
-            </StackPanel>
-            <ProgressBar x:Name="ConversionProgressBar" Width="130" HorizontalAlignment="Center"/>
-            <Button x:Name="PickPathFileSave" Content="Save"/>
-        </StackPanel>
+        <TextBlock Text="I am super excited to be here!"
+    FontSize="24" FontStyle="Italic" TextWrapping="WrapWholeWords"
+    CharacterSpacing="200" Foreground="CornflowerBlue" />
     </Grid>
 </Window>
