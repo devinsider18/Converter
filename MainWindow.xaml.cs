@@ -17,7 +17,7 @@ namespace Converter
         string[] documents = { ".pdf", ".docx", ".txt" };
         string[] spreadsheets = { ".xlsx", ".csv", ".ods", ".xls" };
         string[] presentations = { ".pptx", ".odp", ".key", ".ppt" };
-        string[] archives = { ".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".xz", ".bz2", ".tar.gz", ".tar.xz" };
+        string[] archives = { ".zip", ".rar", ".7z", ".iso" };
         
         private async void SelectFile(object sender, RoutedEventArgs e)
         {

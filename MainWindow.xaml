@@ -4,16 +4,362 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:Converter"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Converter"
+    Title="SwitchFile — File Converter"
     mc:Ignorable="d">
     <Window.SystemBackdrop>
-        <MicaBackdrop/>
+        <MicaBackdrop />
     </Window.SystemBackdrop>
     <Grid>
-        <TextBlock Text="I am super excited to be here!"
-    FontSize="24" FontStyle="Italic" TextWrapping="WrapWholeWords"
-    CharacterSpacing="200" Foreground="CornflowerBlue" />
+        <Grid.Resources>
+            <Style x:Key="SectionCardStyle" TargetType="Border">
+                <Setter Property="Padding" Value="16,14" />
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+            </Style>
+            <Style x:Key="FormatCardStyle" TargetType="RadioButton">
+                <Setter Property="GroupName" Value="TargetFormat" />
+                <Setter Property="Padding" Value="14,10" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="64" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border
+                                x:Name="RootBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource ControlFillColorTertiaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                                <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                                                <Setter Target="RootBorder.BorderThickness" Value="1.5" />
+                                                <Setter Target="CheckIcon.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <ContentPresenter
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <FontIcon
+                                        x:Name="CheckIcon"
+                                        Grid.Column="1"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource AccentFillColorDefaultBrush}"
+                                        Glyph="&#xE73E;"
+                                        Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Grid.Resources>
+        <ScrollViewer
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <Grid Padding="36,24,36,32">
+                <StackPanel MaxWidth="960" HorizontalAlignment="Stretch" Spacing="20">
+                    <!-- Heading -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="File converter" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,4"
+                            VerticalAlignment="Bottom"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="Single-file conversion" />
+                    </Grid>
+                    <!-- Исходный файл -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Source file" />
+                        <Border Style="{StaticResource SectionCardStyle}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <Border
+                                    Width="40"
+                                    Height="40"
+                                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                    CornerRadius="{ThemeResource ControlCornerRadius}">
+                                    <FontIcon
+                                        FontSize="18"
+                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                        Glyph="&#xE8B9;" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock x:Name="SourceFileNameText" Style="{StaticResource BodyStrongTextBlockStyle}" Text="No file selected" />
+                                        <Border
+                                            x:Name="SourceExtensionBadge"
+                                            Padding="6,1"
+                                            VerticalAlignment="Center"
+                                            Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="{ThemeResource ControlCornerRadius}"
+                                            Visibility="Collapsed">
+                                            <TextBlock
+                                                x:Name="SourceExtensionText"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock
+                                        x:Name="SourceFileDetailsText"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="Select a file to begin conversion"
+                                        TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button x:Name="SelectFileButton" Grid.Column="2" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon FontSize="14" Glyph="&#xE8B7;" />
+                                        <TextBlock Text="Select file" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                    <!-- Target Format -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Target format" />
+                        <Border Padding="0,4,0,16" Style="{StaticResource SectionCardStyle}">
+                            <Pivot>
+                                <PivotItem Header="Images">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                                        <RadioButton Grid.Row="0" Grid.Column="0" IsChecked="True" Style="{StaticResource FormatCardStyle}" Tag=".ico">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="ICO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Icon" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".png">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="PNG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Lossless Image" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".jpg">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="JPG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Compressed" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".jpeg">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="JPEG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Standard Photo" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webp">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="WEBP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Web Image" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".gif">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="GIF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Animated Image" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".bmp">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="BMP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Raw Bitmap" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".tiff">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="TIFF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Print Archive" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="2" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".svg">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="SVG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Vector Graphic" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Videos">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
+                                        <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp4">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="MP4" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG-4 Video" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".avi">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="AVI" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Audio Video" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".mov">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="MOV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="QuickTime" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".mkv">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="MKV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Matroska Video" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webm">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="WEBM" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Web Video" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wmv">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="WMV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Media" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".flv">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="FLV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Flash Video" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Audios">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
+                                        <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp3">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="MP3" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG Audio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wav">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="WAV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Uncompressed" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".aac">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="AAC" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Advanced Audio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".flac">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="FLAC" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Lossless Audio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".m4a">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="M4A" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Apple Audio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".ogg">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="OGG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Ogg Vorbis" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".wma">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="WMA" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Audio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".opus">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="OPUS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Interactive Audio" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Documents">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pdf">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="PDF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Portable Document" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".docx">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="DOCX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Word Document" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".txt">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="TXT" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Plain Text" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Spreadsheets">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".xlsx">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="XLSX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Excel Workbook" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".csv">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="CSV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Comma-Separated" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".ods">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="ODS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="OpenDocument Sheet" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".xls">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="XLS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Legacy Excel" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Presentations">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pptx">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="PPTX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="PowerPoint" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".odp">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="ODP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="OpenDocument" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".key">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="KEY" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Apple Keynote" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".ppt">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="PPT" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Legacy PowerPoint" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                                <PivotItem Header="Archives">
+                                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".zip">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="ZIP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Standard Archive" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".rar">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="RAR" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="WinRAR Archive" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".7z">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="7Z" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="7-Zip High Ratio" /></TextBlock>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".iso">
+                                            <TextBlock><Run FontWeight="SemiBold" Text="ISO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Disc Image" /></TextBlock>
+                                        </RadioButton>
+                                    </Grid>
+                                </PivotItem>
+                            </Pivot>
+                        </Border>
+                    </StackPanel>
+                    <!-- Progress -->
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Conversion progress" />
+                                <TextBlock
+                                    x:Name="OutputFileNameText"
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock
+                                    x:Name="ProgressStatusText"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="Ready to convert" />
+                                <TextBlock
+                                    x:Name="ProgressPercentText"
+                                    Grid.Column="1"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Text="0%" />
+                            </Grid>
+                            <ProgressBar x:Name="ConversionProgressBar" Margin="0,4,0,0" Maximum="100" Value="0" />
+                        </StackPanel>
+                    </Border>
+                    <!-- Output folder and action buttons -->
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            <FontIcon FontSize="18" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE8B7;" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Output folder" />
+                                <TextBlock
+                                    x:Name="OutputFolderText"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="Same as source folder"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="ResetButton" MinWidth="76" Content="Reset" />
+                                <Button x:Name="ConvertButton" Style="{StaticResource AccentButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon FontSize="14" Glyph="&#xE896;" />
+                                        <TextBlock Text="Convert &amp; save file" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </Window>
