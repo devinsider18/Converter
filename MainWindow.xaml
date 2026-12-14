@@ -91,18 +91,6 @@
             VerticalScrollBarVisibility="Auto">
             <Grid Padding="36,24,36,32">
                 <StackPanel MaxWidth="960" HorizontalAlignment="Stretch" Spacing="20">
-                    <!-- Heading -->
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="File converter" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Margin="0,0,0,4"
-                            VerticalAlignment="Bottom"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="Single-file conversion" />
-                    </Grid>
-                    <!-- Исходный файл -->
                     <StackPanel Spacing="8">
                         <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Source file" />
                         <Border Style="{StaticResource SectionCardStyle}">
@@ -112,12 +100,8 @@
                                     Height="40"
                                     Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                                     CornerRadius="{ThemeResource ControlCornerRadius}">
-                                    <FontIcon
-                                        FontSize="18"
-                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                        Glyph="&#xE8B9;" />
+                                    <SymbolIcon x:Name="SourceFileIcon" Symbol="Document" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
-
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <TextBlock x:Name="SourceFileNameText" Style="{StaticResource BodyStrongTextBlockStyle}" Text="No file selected" />
@@ -143,7 +127,7 @@
                                         Text="Select a file to begin conversion"
                                         TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
-                                <Button x:Name="SelectFileButton" Grid.Column="2" VerticalAlignment="Center">
+                                <Button x:Name="SelectFileButton" Grid.Column="2" VerticalAlignment="Center" Click="SelectFile">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <FontIcon FontSize="14" Glyph="&#xE8B7;" />
                                         <TextBlock Text="Select file" />
@@ -157,7 +141,7 @@
                         <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Target format" />
                         <Border Padding="0,4,0,16" Style="{StaticResource SectionCardStyle}">
                             <Pivot>
-                                <PivotItem Header="Images">
+                                <PivotItem x:Name="ImagesPivotItem" Header="Images">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                                         <RadioButton Grid.Row="0" Grid.Column="0" IsChecked="True" Style="{StaticResource FormatCardStyle}" Tag=".ico">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ICO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Icon" /></TextBlock>
@@ -188,7 +172,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Videos">
+                                <PivotItem x:Name="VideosPivotItem" Header="Videos">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
                                         <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp4">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MP4" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG-4 Video" /></TextBlock>
@@ -213,7 +197,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Audios">
+                                <PivotItem x:Name="AudiosPivotItem" Header="Audios">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
                                         <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp3">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MP3" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG Audio" /></TextBlock>
@@ -241,7 +225,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Documents">
+                                <PivotItem x:Name="DocumentsPivotItem" Header="Documents">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
                                         <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pdf">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PDF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Portable Document" /></TextBlock>
@@ -254,7 +238,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Spreadsheets">
+                                <PivotItem x:Name="SpreadsheetsPivotItem" Header="Spreadsheets">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
                                         <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".xlsx">
                                             <TextBlock><Run FontWeight="SemiBold" Text="XLSX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Excel Workbook" /></TextBlock>
@@ -270,7 +254,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Presentations">
+                                <PivotItem x:Name="PresentationsPivotItem" Header="Presentations">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
                                         <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pptx">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PPTX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="PowerPoint" /></TextBlock>
@@ -286,7 +270,7 @@
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
-                                <PivotItem Header="Archives">
+                                <PivotItem x:Name="ArchivesPivotItem" Header="Archives">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
                                         <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".zip">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ZIP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Standard Archive" /></TextBlock>

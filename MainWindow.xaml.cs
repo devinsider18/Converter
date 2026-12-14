@@ -23,24 +23,88 @@ namespace Converter
         {
             Button button = (Button)sender;
             button.IsEnabled = false;
-            var picker = new FileOpenPicker(button.XamlRoot.ContentIslandEnvironment.AppWindowId);
+            FileOpenPicker picker = new FileOpenPicker(button.XamlRoot.ContentIslandEnvironment.AppWindowId);
             picker.CommitButtonText = "Pick File";
             picker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
             picker.ViewMode = PickerViewMode.List;
-            var file = await picker.PickSingleFileAsync();
-            string fileExtension = Path.GetExtension(file.Path).ToLower();
-            
+            PickFileResult file = await picker.PickSingleFileAsync();
+            if(file != null)
+            {
+                string fileExtension = Path.GetExtension(file.Path).ToLower();
+                if(images.Contains(fileExtension))
+                {
+                    DisablingFormats("Images");
+                }
+                else if (videos.Contains(fileExtension))
+                {
+                    DisablingFormats("Videos");
+                }
+                else if (audios.Contains(fileExtension))
+                {
+                    DisablingFormats("Audios");
+                }
+                else if (documents.Contains(fileExtension))
+                {
+                    DisablingFormats("Documents");
+                }
+                else if (spreadsheets.Contains(fileExtension))
+                {
+                    DisablingFormats("Spreadsheets");
+                }
+                else if (presentations.Contains(fileExtension))
+                {
+                    DisablingFormats("Presentations");
+                }
+                else if (archives.Contains(fileExtension))
+                {
+                    DisablingFormats("Archives");
+                }
+            }
+            else
+            {
+                MessageDialog dialog = new MessageDialog("No file was selected.");
+                await dialog.ShowAsync();
+            }
+        }
+        private void DisablingFormats(string format)
+        {
+            ImagesPivotItem.IsEnabled = false;
+            VideosPivotItem.IsEnabled = false;
+            AudiosPivotItem.IsEnabled = false;
+            DocumentsPivotItem.IsEnabled = false;
+            SpreadsheetsPivotItem.IsEnabled = false;
+            PresentationsPivotItem.IsEnabled = false;
+            ArchivesPivotItem.IsEnabled = false;
+            switch (format)
+            {
+                case "Images":
+                    ImagesPivotItem.IsEnabled = true;
+                    break;
+                case "Videos":
+                    VideosPivotItem.IsEnabled = true;
+                    break;
+                case "Audios":
+                    AudiosPivotItem.IsEnabled = true;
+                    break;
+                case "Documents":
+                    DocumentsPivotItem.IsEnabled = true;
+                    break;
+                case "Spreadsheets":
+                    SpreadsheetsPivotItem.IsEnabled = true;
+                    break;
+                case "Presentations":
+                    PresentationsPivotItem.IsEnabled = true;
+                    break;
+                case "Archives":
+                    ArchivesPivotItem.IsEnabled = true;
+                    break;
+            }
         }
         private void TargetFormatButton_Click(object sender, RoutedEventArgs e)
         {
-            
-        }
-        private void ConvertFile(object sender, RoutedEventArgs e)
-        {
             Button button = (Button)sender;
-            button.IsEnabled = false;
+            string targetFormat = button.Tag.ToString();
             
-            button.IsEnabled = true;
         }
     }
 }
