@@ -149,145 +149,145 @@
                             <Pivot>
                                 <PivotItem x:Name="ImagesPivotItem" Header="Images">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
-                                        <RadioButton Grid.Row="0" Grid.Column="0" IsChecked="True" Style="{StaticResource FormatCardStyle}" Tag=".ico">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="0" IsChecked="True" Style="{StaticResource FormatCardStyle}" Tag=".ico">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ICO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Icon" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".png">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".png">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PNG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Lossless Image" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".jpg">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".jpg">
                                             <TextBlock><Run FontWeight="SemiBold" Text="JPG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Compressed" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".jpeg">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".jpeg">
                                             <TextBlock><Run FontWeight="SemiBold" Text="JPEG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Standard Photo" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webp">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webp">
                                             <TextBlock><Run FontWeight="SemiBold" Text="WEBP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Web Image" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".gif">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".gif">
                                             <TextBlock><Run FontWeight="SemiBold" Text="GIF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Animated Image" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".bmp">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".bmp">
                                             <TextBlock><Run FontWeight="SemiBold" Text="BMP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Raw Bitmap" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".tiff">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".tiff">
                                             <TextBlock><Run FontWeight="SemiBold" Text="TIFF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Print Archive" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="2" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".svg">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="2" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".svg">
                                             <TextBlock><Run FontWeight="SemiBold" Text="SVG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Vector Graphic" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="VideosPivotItem" Header="Videos">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
-                                        <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp4">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp4">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MP4" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG-4 Video" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".avi">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".avi">
                                             <TextBlock><Run FontWeight="SemiBold" Text="AVI" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Audio Video" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".mov">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".mov">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MOV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="QuickTime" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".mkv">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".mkv">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MKV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Matroska Video" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webm">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".webm">
                                             <TextBlock><Run FontWeight="SemiBold" Text="WEBM" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Web Video" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wmv">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wmv">
                                             <TextBlock><Run FontWeight="SemiBold" Text="WMV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Media" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".flv">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".flv">
                                             <TextBlock><Run FontWeight="SemiBold" Text="FLV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Flash Video" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="AudiosPivotItem" Header="Audios">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" RowSpacing="8">
-                                        <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp3">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".mp3">
                                             <TextBlock><Run FontWeight="SemiBold" Text="MP3" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="MPEG Audio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wav">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".wav">
                                             <TextBlock><Run FontWeight="SemiBold" Text="WAV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Uncompressed" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".aac">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".aac">
                                             <TextBlock><Run FontWeight="SemiBold" Text="AAC" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Advanced Audio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".flac">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".flac">
                                             <TextBlock><Run FontWeight="SemiBold" Text="FLAC" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Lossless Audio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".m4a">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".m4a">
                                             <TextBlock><Run FontWeight="SemiBold" Text="M4A" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Apple Audio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".ogg">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".ogg">
                                             <TextBlock><Run FontWeight="SemiBold" Text="OGG" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Ogg Vorbis" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".wma">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".wma">
                                             <TextBlock><Run FontWeight="SemiBold" Text="WMA" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Audio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".opus">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="1" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".opus">
                                             <TextBlock><Run FontWeight="SemiBold" Text="OPUS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Interactive Audio" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="DocumentsPivotItem" Header="Documents">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
-                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pdf">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pdf">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PDF" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Portable Document" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".docx">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".docx">
                                             <TextBlock><Run FontWeight="SemiBold" Text="DOCX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Word Document" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".txt">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".txt">
                                             <TextBlock><Run FontWeight="SemiBold" Text="TXT" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Plain Text" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="SpreadsheetsPivotItem" Header="Spreadsheets">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
-                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".xlsx">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".xlsx">
                                             <TextBlock><Run FontWeight="SemiBold" Text="XLSX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Excel Workbook" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".csv">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".csv">
                                             <TextBlock><Run FontWeight="SemiBold" Text="CSV" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Comma-Separated" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".ods">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".ods">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ODS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="OpenDocument Sheet" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".xls">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".xls">
                                             <TextBlock><Run FontWeight="SemiBold" Text="XLS" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Legacy Excel" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="PresentationsPivotItem" Header="Presentations">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
-                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pptx">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".pptx">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PPTX" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="PowerPoint" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".odp">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".odp">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ODP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="OpenDocument" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".key">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".key">
                                             <TextBlock><Run FontWeight="SemiBold" Text="KEY" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Apple Keynote" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".ppt">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".ppt">
                                             <TextBlock><Run FontWeight="SemiBold" Text="PPT" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Legacy PowerPoint" /></TextBlock>
                                         </RadioButton>
                                     </Grid>
                                 </PivotItem>
                                 <PivotItem x:Name="ArchivesPivotItem" Header="Archives">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
-                                        <RadioButton Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".zip">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".zip">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ZIP" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Standard Archive" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".rar">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".rar">
                                             <TextBlock><Run FontWeight="SemiBold" Text="RAR" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="WinRAR Archive" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".7z">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="2" Style="{StaticResource FormatCardStyle}" Tag=".7z">
                                             <TextBlock><Run FontWeight="SemiBold" Text="7Z" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="7-Zip High Ratio" /></TextBlock>
                                         </RadioButton>
-                                        <RadioButton Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".iso">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Column="3" Style="{StaticResource FormatCardStyle}" Tag=".iso">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ISO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Disc Image" /></TextBlock>
                                         </RadioButton>
                                     </Grid>

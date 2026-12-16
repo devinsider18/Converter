@@ -18,6 +18,7 @@ namespace Converter
             PresentationsPivotItem.IsEnabled = false;
             ArchivesPivotItem.IsEnabled = false;
         }
+        string targetformat = null;
         string[] images = { ".ico", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".svg" };
         string[] videos = { ".mp4", ".avi", ".mov", ".mkv", ".webm", ".wmv", ".flv" };
         string[] audios = { ".mp3", ".wav", ".aac", ".flac", ".m4a", ".ogg", ".wma", ".opus" };
@@ -44,49 +45,49 @@ namespace Converter
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Images");
+                    EnablingFormats("Images");
                 }
                 else if (videos.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Videos");
+                    EnablingFormats("Videos");
                 }
                 else if (audios.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Audios");
+                    EnablingFormats("Audios");
                 }
                 else if (documents.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Documents");
+                    EnablingFormats("Documents");
                 }
                 else if (spreadsheets.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Spreadsheets");
+                    EnablingFormats("Spreadsheets");
                 }
                 else if (presentations.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Presentations");
+                    EnablingFormats("Presentations");
                 }
                 else if (archives.Contains(fileExtension))
                 {
                     SourceFileDetailsText.Text = file.Path;
                     SourceFileNameText.Text = fileName;
                     SourceExtensionText.Text = fileExtension.ToUpper();
-                    DisablingFormats("Archives");
+                    EnablingFormats("Archives");
                 }
                 else
                 {
@@ -105,7 +106,7 @@ namespace Converter
             }
             button.IsEnabled = true;
         }
-        private void DisablingFormats(string format)
+        private void EnablingFormats(string format)
         {
             switch (format)
             {
@@ -136,13 +137,15 @@ namespace Converter
         {
             Button button = (Button)sender;
             button.IsEnabled = false;
-            
+            if (targetformat != null)
+            {
+                // Conversion logic goes here
+            }
         }
         private void TargetFormatButton_Click(object sender, RoutedEventArgs e)
         {
-            Button button = (Button)sender;
-            string targetFormat = button.Tag.ToString();
-            
+            RadioButton button = (RadioButton)sender;
+            targetformat = button.Tag.ToString();
         }
     }
 }
