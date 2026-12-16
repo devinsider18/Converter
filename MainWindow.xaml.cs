@@ -10,6 +10,13 @@ namespace Converter
         {
             InitializeComponent();
             AppWindow.SetIcon("Assets/AppIcon.ico");
+            ImagesPivotItem.IsEnabled = false;
+            VideosPivotItem.IsEnabled = false;
+            AudiosPivotItem.IsEnabled = false;
+            DocumentsPivotItem.IsEnabled = false;
+            SpreadsheetsPivotItem.IsEnabled = false;
+            PresentationsPivotItem.IsEnabled = false;
+            ArchivesPivotItem.IsEnabled = false;
         }
         string[] images = { ".ico", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".svg" };
         string[] videos = { ".mp4", ".avi", ".mov", ".mkv", ".webm", ".wmv", ".flv" };
@@ -31,50 +38,75 @@ namespace Converter
             if(file != null)
             {
                 string fileExtension = Path.GetExtension(file.Path).ToLower();
-                if(images.Contains(fileExtension))
+                string fileName = Path.GetFileName(file.Path);
+                if (images.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Images");
                 }
                 else if (videos.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Videos");
                 }
                 else if (audios.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Audios");
                 }
                 else if (documents.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Documents");
                 }
                 else if (spreadsheets.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Spreadsheets");
                 }
                 else if (presentations.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Presentations");
                 }
                 else if (archives.Contains(fileExtension))
                 {
+                    SourceFileDetailsText.Text = file.Path;
+                    SourceFileNameText.Text = fileName;
+                    SourceExtensionText.Text = fileExtension.ToUpper();
                     DisablingFormats("Archives");
+                }
+                else
+                {
+                    SelectFileInfoBar.IsOpen = true;
+                    SelectFileInfoBar.Message = "Unsupported file format.";
+                    SelectFileInfoBar.Title = "Format Error";
+                    SelectFileInfoBar.Severity = InfoBarSeverity.Error;
                 }
             }
             else
             {
-                MessageDialog dialog = new MessageDialog("No file was selected.");
-                await dialog.ShowAsync();
+                SelectFileInfoBar.IsOpen = true;
+                SelectFileInfoBar.Message = "No file selected.";
+                SelectFileInfoBar.Title = "Selection Warning";
+                SelectFileInfoBar.Severity = InfoBarSeverity.Warning;
             }
+            button.IsEnabled = true;
         }
         private void DisablingFormats(string format)
         {
-            ImagesPivotItem.IsEnabled = false;
-            VideosPivotItem.IsEnabled = false;
-            AudiosPivotItem.IsEnabled = false;
-            DocumentsPivotItem.IsEnabled = false;
-            SpreadsheetsPivotItem.IsEnabled = false;
-            PresentationsPivotItem.IsEnabled = false;
-            ArchivesPivotItem.IsEnabled = false;
             switch (format)
             {
                 case "Images":
@@ -99,6 +131,12 @@ namespace Converter
                     ArchivesPivotItem.IsEnabled = true;
                     break;
             }
+        }
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = (Button)sender;
+            button.IsEnabled = false;
+            
         }
         private void TargetFormatButton_Click(object sender, RoutedEventArgs e)
         {
