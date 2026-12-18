@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Storage.Pickers;
+using Windows.Graphics.Imaging;
 using Windows.UI.Popups;
 namespace Converter
 {
@@ -19,6 +20,7 @@ namespace Converter
             ArchivesPivotItem.IsEnabled = false;
         }
         string targetformat = null;
+        PickFileResult file = null;
         string[] images = { ".ico", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".svg" };
         string[] videos = { ".mp4", ".avi", ".mov", ".mkv", ".webm", ".wmv", ".flv" };
         string[] audios = { ".mp3", ".wav", ".aac", ".flac", ".m4a", ".ogg", ".wma", ".opus" };
@@ -35,7 +37,7 @@ namespace Converter
             picker.CommitButtonText = "Pick File";
             picker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
             picker.ViewMode = PickerViewMode.List;
-            PickFileResult file = await picker.PickSingleFileAsync();
+            file = await picker.PickSingleFileAsync();
             if(file != null)
             {
                 string fileExtension = Path.GetExtension(file.Path).ToLower();
@@ -133,19 +135,82 @@ namespace Converter
                     break;
             }
         }
-        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        private async void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             Button button = (Button)sender;
             button.IsEnabled = false;
-            if (targetformat != null)
+            SelectFileInfoBar.IsOpen = false;
+
+            try
             {
-                // Conversion logic goes here
+                if (file == null || string.IsNullOrWhiteSpace(targetformat))
+                {
+                    SelectFileInfoBar.IsOpen = true;
+                    SelectFileInfoBar.Title = "Warning";
+                    SelectFileInfoBar.Message = file == null ? "No file selected." : "Select a target format.";
+                    SelectFileInfoBar.Severity = InfoBarSeverity.Warning;
+                    return;
+                }
+                string inputPath = file.Path;
+                string inputExt = Path.GetExtension(inputPath).ToLower();
+                string targetExt = targetformat.ToLower();
+                string outputPath = Path.Combine(
+                    Path.GetDirectoryName(inputPath)!,
+                    Path.GetFileNameWithoutExtension(inputPath) + "_converted" + targetExt);
+                if (images.Contains(inputExt))
+                {
+                    await ConvertImageAsync(inputPath, outputPath, targetExt);
+                    SelectFileInfoBar.IsOpen = true;
+                    SelectFileInfoBar.Title = "Success";
+                    SelectFileInfoBar.Message = $"Saved as {Path.GetFileName(outputPath)}";
+                    SelectFileInfoBar.Severity = InfoBarSeverity.Success;
+                }
+                else
+                {
+                    SelectFileInfoBar.IsOpen = true;
+                    SelectFileInfoBar.Title = "Not Implemented";
+                    SelectFileInfoBar.Message = $"Conversion for {inputExt} is not implemented yet.";
+                    SelectFileInfoBar.Severity = InfoBarSeverity.Warning;
+                }
+            }
+            catch (Exception ex)
+            {
+                SelectFileInfoBar.IsOpen = true;
+                SelectFileInfoBar.Title = "Conversion Error";
+                SelectFileInfoBar.Message = ex.Message;
+                SelectFileInfoBar.Severity = InfoBarSeverity.Error;
+            }
+            finally
+            {
+                button.IsEnabled = true;
             }
         }
         private void TargetFormatButton_Click(object sender, RoutedEventArgs e)
         {
             RadioButton button = (RadioButton)sender;
             targetformat = button.Tag.ToString();
+        }
+        private static async Task ConvertImageAsync(string inputPath, string outputPath, string targetExt)
+        {
+            Guid encoderId = targetExt switch
+            {
+                ".png" => BitmapEncoder.PngEncoderId,
+                ".jpg" or ".jpeg" => BitmapEncoder.JpegEncoderId,
+                ".bmp" => BitmapEncoder.BmpEncoderId,
+                ".gif" => BitmapEncoder.GifEncoderId,
+                ".tiff" => BitmapEncoder.TiffEncoderId,
+                _ => throw new NotSupportedException($"Format {targetExt} is not supported yet.")
+            };
+            using var inStream = File.OpenRead(inputPath);
+            using var raIn = inStream.AsRandomAccessStream();
+            var decoder = await BitmapDecoder.CreateAsync(raIn);
+            using var bitmap = await decoder.GetSoftwareBitmapAsync(
+                BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied);
+            using var outStream = File.Open(outputPath, FileMode.Create, FileAccess.ReadWrite);
+            using var raOut = outStream.AsRandomAccessStream();
+            var encoder = await BitmapEncoder.CreateAsync(encoderId, raOut);
+            encoder.SetSoftwareBitmap(bitmap);
+            await encoder.FlushAsync();
         }
     }
 }

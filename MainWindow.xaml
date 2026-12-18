@@ -149,7 +149,7 @@
                             <Pivot>
                                 <PivotItem x:Name="ImagesPivotItem" Header="Images">
                                     <Grid Margin="0,12,0,0" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
-                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="0" IsChecked="True" Style="{StaticResource FormatCardStyle}" Tag=".ico">
+                                        <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="0" Style="{StaticResource FormatCardStyle}" Tag=".ico">
                                             <TextBlock><Run FontWeight="SemiBold" Text="ICO" /><LineBreak /><Run FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Windows Icon" /></TextBlock>
                                         </RadioButton>
                                         <RadioButton Click="TargetFormatButton_Click" Grid.Row="0" Grid.Column="1" Style="{StaticResource FormatCardStyle}" Tag=".png">
